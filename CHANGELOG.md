@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (5 Dec 2026)
+- Sign in with Google or email (Firebase) on the public site; progress saves to your account and follows you to any device. "Keep me signed in" is chosen at sign-in. Inside Claude, progress saves to the Claude account.
+- Practice replaced by a **Daily plan**: 66 days of LeetCode (136 problems, NeetCode-style pattern order) and SQL (HackerRank basics to LeetCode SQL 50, 105 problems). Each day lists the exact problems, target minutes, prerequisites, re-solve-from-memory reviews and a weekly timed mock. Solve on the real sites, tick here. In-app solving removed.
+- Every week in the rotation is open.
+- Guide cut down to what's needed; full history stays in this file.
+
 ## 0.6.0 (5 Dec 2026)
 - Lessons removed from the flow: 48 lessons became on-demand reference cards inside hands-on tasks.
 - New LIVE task type: tickets done in the real corrib-workspace repository in GitHub Codespaces, verified with `./corrib verify` codes.
