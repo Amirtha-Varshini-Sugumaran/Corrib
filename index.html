@@ -54,10 +54,12 @@ details.qblock>summary{cursor:pointer;display:flex;justify-content:space-between
 .note{color:var(--mut);font-size:14px;margin:10px 0 0}
 @media(max-width:600px){.top .wrap{gap:6px 10px;padding-block:10px}.brand{font-size:17px}.brand small{display:none}.brand svg{width:28px;height:28px}.lvl{margin-left:0;width:100%;justify-content:space-between;font-size:13px}.chip{font-size:12px;padding:3px 8px}
 .tabs{gap:0;padding-top:6px;position:sticky;top:0;z-index:5;background:var(--bg)}.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;font-size:15px}.tabs button small{margin:0;font-size:12px}}
+.sync{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line,#ddd);color:var(--mut,#666);white-space:nowrap}.sync.ok{color:#1d6b3a;border-color:#9bd0ae;background:#eef8f1}.sync.w{color:#7a5a00;border-color:#e6cf8a}.sync.e{color:#a1271a;border-color:#e9a79d;background:#fdf1ef}
 </style>
 <header class="top"><div class="wrap">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#c8371e"/><path d="M6 13c4-4 7 4 11 0s7 4 11 0M6 21c4-4 7 4 11 0s7 4 11 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Corrib<small>Career simulator · Dublin</small></span></div>
 <div class="lvl" id="lvl"></div>
+<span id="sync" class="sync l" role="status" aria-live="polite"></span>
 </div></header>
 <main class="wrap">
 <nav class="tabs" id="tabs" aria-label="Areas"></nav>
