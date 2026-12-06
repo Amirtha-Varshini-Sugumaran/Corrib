@@ -1,61 +1,53 @@
-# Corrib Career Simulator
+# Seravyn
 
-A browser-only work simulator and interview trainer for early-career **Software Engineer** and **AI/ML Engineer** roles in Ireland, with **Technical Support** and **Business Systems & Data Analyst** tracks alongside.
+A work simulator and interview trainer for engineering careers in Ireland, built around three CVs: **Software Engineer** (Java), **AI/ML Engineer** (Python) and **Technical Support**.
 
-You live through realistic workdays at fictional Dublin companies (startup → scale-up → MNC). The work earns the claims on your CV, and each claim unlocks an interview test that you must pass at **95%** before it counts as interview-ready.
+You work through realistic weeks at fictional Dublin companies (a startup, a scale-up and an MNC), from Intern to Principal. The work builds the claims on your CV; each claim and each skill is ticked only after a test passed at **95%**.
 
-**Live version:** https://claude.ai/artifact/Fe8FivifM6mYP1ycVCFBjR
-**GitHub Pages (once switched on):** https://amirtha-varshini-sugumaran.github.io/Corrib/
+- **Live version (Claude):** https://claude.ai/artifact/Fe8FivifM6mYP1ycVCFBjR
+- **Public website:** https://amirtha-varshini-sugumaran.github.io/Corrib/ (sign in with Google or email to sync progress across devices)
 
-## What's inside
+Seravyn is a training tool. The companies and people are fictional; it is not employment and it cannot guarantee a job offer.
+
+## What's inside (version 0.22.0)
 
 | Part | What it does |
 |---|---|
-| Work | 13 weeks, 261 tasks. A rotation grid gives all four roles (SWE, AI/ML, Technical Support, BSDA) at a startup, a scale-up and an MNC, after a common Week 1. Earlier weeks: Intern at Meridian Payments (fintech), Liffey Labs (startup), Docklands Data (scale-up) and Atlantic Card Services (MNC, with real GitHub, GitHub Actions, Hoppscotch and Linux tasks), then Graduate Week 1 (mentoring an intern, Spring layers, REST design, schemas, Mockito, on-call) |
-| Interview | Claim tests (95% pass mark) plus full interview loops: 19 rounds for big tech, fintech, Irish scale-ups and AI-first companies, with a hiring debrief and voice-practice prompts |
-| Practice | 31 DSA problems by pattern (each linked to LeetCode) and 18 SQL problems (linked to HackerRank and LeetCode), with live tests, plain-English hints and Big-O |
-| Skills | 148-item checklist from arrays to presenting. Items tick themselves when you finish the work that teaches them |
-| My CV | Claim status, STAR story bank, progress backup code |
-| Guide | When things update, changelog, roadmap, troubleshooting |
-
-## Live work
-
-Tasks marked **LIVE** are done in the separate [corrib-workspace](https://github.com/Amirtha-Varshini-Sugumaran/corrib-workspace) repository in GitHub Codespaces. See REQUIREMENTS.md for what Corrib must do and docs/REQUIREMENT-CHANGES.md for every change requested.
+| Work | 32 weeks, 407 tasks, seven levels (Intern, Graduate, Engineer I, Engineer II, Senior, Staff, Principal) for all three roles. Each level opens when every claim of the level below is at 95%. Every task shows its prerequisites first. Code tasks run in the browser (Python, SQL, JavaScript) or in an online Java compiler. |
+| Interview | Claim tests (95%), 75 skill tests, and interview loops for eight company types at two levels: current level (about 2 years) and Senior and above, with a hiring debrief. |
+| Daily plan | 66 days of DSA and SQL practice solved on LeetCode and HackerRank (136 and 105 problems), concepts first. |
+| Skills | 207 skills from your CVs and the levels above; each ticks only after its test at 95% (DSA and SQL: accepted solutions). |
+| My CV | Experience level, claims by level, 34 STAR+L story themes with spoken practice, and a 165-question CV bank with readiness per CV. |
+| Guide | Saving progress, troubleshooting and links. |
 
 ## How it runs
 
-- Plain HTML, CSS and JavaScript. No build step, no install, no login.
-- Python and SQL exercises run in your browser with [Pyodide](https://pyodide.org); JavaScript exercises run in a browser worker.
-- Java exercises use a free online compiler (Programiz, OneCompiler, JDoodle); you paste the output back.
-- Progress is saved in your browser (`localStorage`). Use **My CV → Back up progress** on shared computers.
+- Plain HTML, CSS and JavaScript. No build step.
+- Python and SQL exercises run in the browser with [Pyodide](https://pyodide.org); JavaScript runs in a browser worker; Java runs in a free online compiler and you paste the output back.
+- Progress saves in the browser. On the public website, signing in (Firebase) syncs it across devices; "keep me signed in" is chosen at sign-in. On the Claude link it syncs to your Claude account.
+- Spoken practice uses the browser's speech recognition (Chrome or Edge).
 
 ## Files
 
 ```
-index.html        page, styles and layout
-app.js            the engine (screens, scoring, checks)
-data/week1.js     Intern Week 1 (Meridian Payments), CV claims, claim tests
-data/week2.js     Intern Week 2 (Liffey Labs) + ML2 test
-data/week3.js     Intern Week 3 (Docklands Data) + SE8 test
-data/week4.js     Intern Week 4 (Atlantic Card Services, real tools)
-data/week5.js     Graduate Week 1 + SE1–SE4 tests
-data/roles-startup.js  Startup role weeks (SWE, Support, BSDA)
-data/roles-scaleup.js  Scale-up role weeks (AI/ML, Support, BSDA)
-data/roles-mnc.js      MNC role weeks (AI/ML, Support, BSA)
-data/tests-roles.js    Claim tests for the role claims and past-work claims
-data/rounds-roles.js   Support and BSDA interview loops
-data/practice.js  DSA and SQL practice with LeetCode/HackerRank links
-data/rounds.js    interview rounds and loops
-data/skills.js    skills checklist and story bank themes
-data/guide.js     version, changelog, roadmap, help text
-GUIDE.md          when and how this site is updated
-CHANGELOG.md      release history
+index.html            page, styles and layout
+app.js                the engine (screens, scoring, sync)
+data/week1.js         Intern Week 1, CV claims, claim tests
+data/week2-5.js       Intern and Graduate weeks
+data/roles-*.js       Intern weeks by company size and role
+data/eng*.js          Engineer I to Principal weeks and claims
+data/deep-*.js        Full five-day weeks at the higher levels
+data/grad-*.js        Graduate weeks for AI/ML, Support and startup SWE
+data/rounds*.js       Interview rounds and loops (including senior loops)
+data/tests-roles.js   Claim tests
+data/sktests-*.js     Skill tests
+data/skills.js        Skills list and story bank base
+data/stories.js       STAR+L story themes
+data/cvbank*.js       CV question bank
+data/plan.js          Daily LeetCode and HackerRank plan
+data/prereq.js        Tool notes for "Before you start"
+data/guide.js         Version and latest note
+REQUIREMENTS.md       What Seravyn must do
+docs/REQUIREMENT-CHANGES.md  Every requested change and its status
+CHANGELOG.md          Release history
 ```
-
-## Run it locally
-
-Open `index.html` in a browser. (For Python checks, serve it over http, for example `python3 -m http.server`, because some browsers block web workers on `file://`.)
-
-## Honesty note
-
-The companies and people are fictional; the code, tools, regulations and interview questions are real. The simulation is training, not employment: it can go on a CV as a project, never as work experience.

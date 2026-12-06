@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corrib Career Simulator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>Seravyn</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.1.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.1/400.css">
 <style>
 /* VOICE everyday learning tool that behaves like a real employer's internal tooling: calm, dense, exact
    IDEA an engineer's workday at a Dublin company joined to an interview room and a CV that turns green claim by claim
@@ -38,6 +40,7 @@ details.qblock>summary{cursor:pointer;display:flex;justify-content:space-between
 .rot button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rot button.dn{color:var(--ok)}.rot button.on.dn{color:var(--bg)}.rot button:disabled{opacity:.4;cursor:not-allowed}
 .tl.lk{opacity:.65}
 </style>
+
 </head>
 <body>
 <style>
@@ -55,11 +58,11 @@ details.qblock>summary{cursor:pointer;display:flex;justify-content:space-between
 @media(max-width:600px){.top .wrap{gap:6px 10px;padding-block:10px}.brand{font-size:17px}.brand small{display:none}.brand svg{width:28px;height:28px}.lvl{margin-left:0;width:100%;justify-content:space-between;font-size:13px}.chip{font-size:12px;padding:3px 8px}
 .tabs{gap:0;padding-top:6px;position:sticky;top:0;z-index:5;background:var(--bg)}.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;padding:8px 4px;font-size:15px}.tabs button small{margin:0;font-size:12px}}
 .modal{position:fixed;inset:0;background:rgba(20,20,20,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal .box{background:var(--card,#fff);border-radius:12px;max-width:420px;width:100%;padding:20px;max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}.modal h2{margin:0 0 6px;font-size:20px}#acct{white-space:nowrap;color:#fff;border-color:rgba(255,255,255,.6);background:transparent}.top .sync{color:#e8e2da;border-color:rgba(255,255,255,.35)}.top .sync.ok{color:#1d6b3a}
-.plist{list-style:none;padding:0;margin:0 0 12px}.pitem{display:flex;gap:8px;align-items:center;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px 10px;margin:6px 0}.pitem.y{background:#eef8f1;border-color:#9bd0ae}.pitem input{width:20px;height:20px;flex:none}.pre{border-left:3px solid #c8371e;padding:4px 12px;margin:8px 0 14px;background:rgba(200,55,30,.04)}.pre h3{margin:4px 0}.pre ul{margin:4px 0;padding-left:18px}
+.plist{list-style:none;padding:0;margin:0 0 12px}.pitem{display:flex;gap:8px;align-items:center;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px 10px;margin:6px 0}.pitem.y{background:#eef8f1;border-color:#9bd0ae}.pitem input{width:20px;height:20px;flex:none}.pre{border-left:3px solid #c8371e;padding:4px 12px;margin:8px 0 14px;background:rgba(200,55,30,.04)}.pre h3{margin:4px 0}details.pre summary{cursor:pointer;padding:4px 0}details.pre .meta{margin:6px 0}.pre ul{margin:4px 0;padding-left:18px}
 .sync{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line,#ddd);color:var(--mut,#666);white-space:nowrap}.sync.ok{color:#1d6b3a;border-color:#9bd0ae;background:#eef8f1}.sync.w{color:#7a5a00;border-color:#e6cf8a}.sync.e{color:#a1271a;border-color:#e9a79d;background:#fdf1ef}
 </style>
 <header class="top"><div class="wrap">
-<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#c8371e"/><path d="M6 13c4-4 7 4 11 0s7 4 11 0M6 21c4-4 7 4 11 0s7 4 11 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Corrib<small>Career simulator · Dublin</small></span></div>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><rect x="7" y="19" width="5" height="6" rx="1" fill="#fff"/><rect x="13.5" y="14" width="5" height="11" rx="1" fill="#fff" opacity=".85"/><rect x="20" y="8" width="5" height="17" rx="1" fill="#fff" opacity=".7"/></svg><span>Seravyn<small>Engineering career simulator, Ireland</small></span></div>
 <div class="lvl" id="lvl"></div>
 <span id="sync" class="sync l" role="status" aria-live="polite"></span><button id="acct" class="btn ghost sm" data-act="signin" hidden>Sign in</button>
 </div></header>
@@ -253,10 +256,76 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-block:18px 30px;
 .verdict.r{color:var(--ok)}.verdict.w{color:var(--acc)}
 @media(max-width:860px){.gate{grid-template-columns:minmax(0,1fr)}.wb{padding:16px}.bar{padding:8px 14px}}
 </style>
-<div class="wrap"><footer>Meridian Payments, Liffey Labs, Docklands Data, Atlantic Card Services and their people are fictional. The code, tools, rules and interview questions are real. Progress saves in this browser; use “Back up progress” on My CV if you study on a shared computer.</footer></div>
+<div class="wrap"><footer>Orivane Payments, Talvessa, Quilvane, Nimbrel Financial and their people are fictional. The code, tools, rules and interview questions are real. Progress saves in this browser; use “Back up progress” on My CV if you study on a shared computer.</footer></div>
+<style id="seravyn-theme">
+/* Seravyn theme: an internal engineering portal. Cool grey canvas, white working surfaces, ink text,
+   one deep teal for action and focus; green, amber and red only for status. IBM Plex Sans for everything, Plex Mono only for code. */
+:root{--bg:light-dark(#EEF1F4,#12171D);--ink:light-dark(#17212B,#E6EBF1);--pan:light-dark(#FFFFFF,#1A2129);--mut:light-dark(#5A6676,#9AA6B4);--line:light-dark(#D5DBE3,#2C3642);--acc:light-dark(#0E6B73,#3DB2BC);--ok:light-dark(#2E7D4F,#5CC48A);--mid:light-dark(#A86B00,#E0B04A);--bad:light-dark(#B3261E,#F2867E);--soft:light-dark(#E6F1F2,#16343A);--code:#0F1720;--cink:#E6EBF1}
+body{font:15px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 1;letter-spacing:0}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+time{font-family:inherit}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.005em;line-height:1.3}
+h2{font-size:clamp(20px,2.2vw,24px)}h3{font-size:17px}
+/* app bar */
+.top{background:var(--pan);color:var(--ink);border-top:4px solid var(--acc);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:10px}
+.brand{font-size:18px;font-weight:600;color:var(--ink)}.brand small{opacity:1;color:var(--mut);font-size:12.5px}
+.brand svg{color:var(--acc)}
+.chip{font-family:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--bg)}
+.gbtn{border-radius:6px}
+#acct{color:var(--acc);border:1px solid var(--acc);background:var(--pan);border-radius:6px}
+.top .sync,.sync{color:var(--mut);border-color:var(--line);background:var(--pan);border-radius:6px}
+.top .sync.ok,.sync.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--pan))}
+.sync.w{color:var(--mid)}.sync.e{color:var(--bad)}
+/* navigation */
+.tabs{border-bottom:1px solid var(--line);gap:2px}
+.tabs button{font-weight:500;color:var(--mut);border-bottom-width:2px;padding:10px 14px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.tabs button:hover{color:var(--ink)}
+/* surfaces */
+.side,.win,.gate,.cl{border-radius:8px;border-color:var(--line);box-shadow:none}
+.bar{background:var(--pan);color:var(--ink);border-bottom:1px solid var(--line);font-size:13.5px}
+.bar .app{font-weight:600}.bar .tm{color:var(--mut)}
+.tl{border-left-width:3px}.tl.on{background:var(--soft);border-left-color:var(--acc)}
+.tl:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+/* buttons */
+.btn{background:var(--acc);border-radius:6px;font-weight:600;padding:10px 16px;min-height:42px}
+.btn:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.btn.ghost{background:var(--pan);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{min-height:34px;padding:6px 12px;font-size:13.5px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* rotation grid */
+.rot th{color:var(--mut);font-weight:500}
+.rot button{font-family:inherit;font-weight:500;border-radius:6px;border-color:var(--line);background:var(--pan)}
+.rot button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rot button.dn{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+/* status and notes */
+.pre{border-left:3px solid var(--acc);background:var(--soft);border-radius:0 6px 6px 0}
+.pitem{border-radius:6px;border-color:var(--line);background:var(--pan)}.pitem.y{background:color-mix(in srgb,var(--ok) 8%,var(--pan));border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.wb a,.gl a{color:var(--acc)}
+.modal .box{background:var(--pan);color:var(--ink);border-radius:10px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(15,23,32,.18)}
+.big{color:var(--acc);font-family:inherit;font-weight:600}
+.rot tr.lk th{color:var(--mut)}.rot td.lkn{color:var(--mut);font-size:12.5px;padding:6px 4px}
+[data-im].on,.seg button.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+.prog i{background:var(--acc)}
+.tl .pc,.pc{font-family:inherit;font-weight:600;font-size:12.5px}
+.sktest{border:1px solid var(--line);border-radius:6px;font-size:12px;padding:1px 8px;margin-left:6px;color:var(--acc);min-height:26px;vertical-align:middle}
+.gate h2{font-size:clamp(17px,1.8vw,20px);margin:0 0 4px}.gate .big{font-size:clamp(26px,3vw,34px)}
+#view a:not(.btn){color:var(--acc)}
+.pitem .opt{border:0;padding:4px 2px;background:none}.pitem .btn,.pitem a{white-space:nowrap}
+.pre dl.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:8px 0 4px}
+.pre dl.meta>div{display:contents}
+.pre dt{color:var(--mut);font-size:13.5px;margin:0}.pre dd{margin:0;font-weight:500}
+@media(max-width:600px){.pre dl.meta{grid-template-columns:minmax(0,1fr);gap:2px}.pre dt{margin-top:6px}
+.tabs button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tabs button{font-size:14px;padding:8px 2px}}
+
+</style>
 <script src="data/week1.js"></script>
 <script src="data/rounds.js"></script>
 <script src="data/rounds-roles.js"></script>
+<script src="data/rounds-more.js"></script>
+<script src="data/rounds-senior.js"></script>
 <script src="data/skills.js"></script>
 <script src="data/week2.js"></script>
 <script src="data/week3.js"></script>
@@ -267,6 +336,26 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-block:18px 30px;
 <script src="data/roles-scaleup.js"></script>
 <script src="data/roles-mnc.js"></script>
 <script src="data/tests-roles.js"></script>
+<script src="data/eng1-swe.js"></script>
+<script src="data/eng1-ml-ts.js"></script>
+<script src="data/eng2.js"></script>
+<script src="data/eng-senior.js"></script>
+<script src="data/deep-lib.js"></script>
+<script src="data/deep-e2.js"></script>
+<script src="data/deep-sr.js"></script>
+<script src="data/deep-st-pr.js"></script>
+<script src="data/deep-e1.js"></script>
+<script src="data/grad-ml.js"></script>
+<script src="data/grad-ts.js"></script>
+<script src="data/grad-swe.js"></script>
+<script src="data/deep-top.js"></script>
+<script src="data/sktests-1.js"></script>
+<script src="data/sktests-2.js"></script>
+<script src="data/sktests-3.js"></script>
+<script src="data/stories.js"></script>
 <script src="data/plan.js"></script>
+<script src="data/prereq.js"></script>
+<script src="data/cvbank.js"></script>
+<script src="data/cvbank-more.js"></script>
 <script src="data/guide.js"></script>
 <script src="app.js"></script>

@@ -53,3 +53,38 @@ The source of truth for what Corrib must do. The live tracker with statuses is t
 - R7.6 Learning style: exercises before solutions; progressive hints (plain-English logic → pseudocode → solution); beginner-level explanation of each keyword; tables and visuals over long text; cheat-sheet format (what to use when, differences, syntax, Big-O, interview line).
 - R7.7 Any programming language that works is fine; Java and Python first.
 - R7.8 A user manual describing how everything works, kept up to date (the in-app Guide covers updates).
+
+## R8. Full specification (5 Dec 2026, from Amirtha's brief)
+**General**
+- R8.1 Professional language throughout; no casual status words.
+- R8.2 Nothing left half-built: tasks, documents and code complete.
+- R8.3 App name: Seravyn. Companies: Orivane Payments, Talvessa, Quilvane, Nimbrel Financial.
+
+**Work**
+- R8.4 Roles: Software Engineer (Java), AI/ML Engineer (Python), Technical Support. Each role uses the skills, tools and techniques on its CV, then adds what each higher level needs.
+- R8.5 Levels: Intern, Graduate, Engineer I, Engineer II, Senior, Staff, Principal for every role. All built now; each opens only when the level below is passed at 95%.
+- R8.6 Intern and Graduate cover every CV line at the depth an interviewer would probe.
+- R8.7 Tasks mirror real industrial work in Ireland today: workflow, culture, production, product knowledge.
+- R8.8 Prerequisites (topics, skills, tools, technologies) shown before each task.
+- R8.9 Many tasks; code, documents and tickets live in private GitHub repositories in Amirtha's account.
+- R8.10 Real-company change: changed and dropped requirements, deadlines, incidents.
+- R8.11 Meetings, chats, calls and follow-ups; people reporting to her at higher levels.
+- R8.12 Every task feeds STAR+L stories across all behavioural themes (leadership, managing, time management, conflict, failure, ownership…).
+- R8.13 Technical depth: speak, perform, debug, write, think and test under realistic conditions.
+- R8.14 A task is complete only when she has shown production-level competence for that level.
+
+**Interview**
+- R8.15 Every round type and pattern, for every kind of company (startup, scale-up, MNC, consultancy, product, bank), including random and curveball questions with model answers.
+
+**Daily plan**
+- R8.16 Cover all DSA and SQL patterns so any question can be solved without AI; prerequisites listed before each day.
+
+**Skills**
+- R8.17 List every skill, tool and technique the simulator teaches.
+- R8.18 Tick a skill only after a test from basic to production level scored at 95%+.
+
+**My CV**
+- R8.19 Interview readiness for every word on the three CVs: direct, indirect and follow-up questions.
+
+**End goal**
+- R8.20 Show experience level as progress grows; build fluency and confidence so she answers without freezing.
