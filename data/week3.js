@@ -1,4 +1,4 @@
-/* Intern Week 3: Docklands Data, a 220-person analytics scale-up on Sir John Rogerson's Quay. JavaScript, React, Power BI, presenting, scope change, Irish workplace culture. */
+/* Intern Week 3: Quilvane, a 220-person analytics scale-up on Sir John Rogerson's Quay. JavaScript, React, Power BI, presenting, scope change, Irish workplace culture. */
 (function(){
 const P=(...l)=>l.join('\n');
 const topics={
@@ -16,7 +16,7 @@ const topics={
 'recognition':['Workplace','Taking and giving credit']
 };
 const STOCK="const ITEMS = [\n  { sku: 'A1', name: 'Oat milk', qty: 4, reorder: 10, price: 2.49 },\n  { sku: 'B2', name: 'Sourdough', qty: 25, reorder: 8, price: 4.2 },\n  { sku: 'C3', name: 'Coffee beans', qty: 0, reorder: 5, price: 11.99 },\n  { sku: 'D4', name: 'Butter', qty: 9, reorder: 9, price: 3.1 }\n];\n";
-const week={id:'w3',size:'Scale-up',role:'SWE',name:'Intern Week 3',company:'Docklands Data',level:'Intern',sub:'A 220-person scale-up on Sir John Rogerson\'s Quay. Retailers across Ireland and the UK use your dashboards to see stock and sales. Two-week sprints, a design team, a QA team and a sales team who demo your work.',days:[
+const week={id:'w3',size:'Scale-up',role:'SWE',name:'Intern Week 3',company:'Quilvane',level:'Intern',sub:'A 220-person scale-up on Sir John Rogerson\'s Quay. Retailers across Ireland and the UK use your dashboards to see stock and sales. Two-week sprints, a design team, a QA team and a sales team who demo your work.',days:[
 {name:'Mon',title:'New team, new stack',cal:[
 {time:'09:30',task:{id:'w3d1a',type:'pick',app:'Teams · #team-storefront',title:'“Would you be able to…”',topics:['irish-culture'],msgs:[{who:'Siobhán Doyle',role:'Engineering manager',txt:'Welcome! No pressure at all, but would you be able to have a look at the low-stock widget this week, if you get a chance? It\'d be grand to have it for the Friday demo.'}],q:'What is Siobhán actually asking?',opts:[{t:'Please make the low-stock widget your priority: it\'s needed for Friday\'s demo.',ok:1,fb:'Irish workplaces often phrase clear requests politely and indirectly. “If you get a chance” plus a deadline means it\'s expected.'},{t:'It\'s optional; do it if you run out of other work.',fb:'A common misreading for people new to Ireland. The Friday demo is the real signal.'},{t:'She wants you to review someone else\'s widget.',fb:'“Have a look at” here means “build it”.'}],why:'Indirect politeness is everywhere in Irish offices: “I wonder if…”, “Would you mind…”, “That\'s an interesting idea” (which may mean no). When unsure, confirm kindly: “Just to check, do you need it for Friday\'s demo?”'}},
 {time:'10:00',task:{id:'w3d1b',type:'learn',app:'Confluence · Frontend handbook',title:'JavaScript for backend people',topics:['js-basics'],blocks:[
