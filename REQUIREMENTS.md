@@ -88,3 +88,7 @@ The source of truth for what Corrib must do. The live tracker with statuses is t
 
 **End goal**
 - R8.20 Show experience level as progress grows; build fluency and confidence so she answers without freezing.
+
+**Added 6 Dec 2026**
+- R8.21 Each role uses exactly the stack on its CV: Software Engineer in Java (Spring Boot, JPA/Hibernate, React, REST + JWT, PostgreSQL/MySQL, Maven, JUnit + Mockito, Docker, GitHub Actions, AWS); AI/ML in Python (PyTorch, scikit-learn, pandas, NumPy, RAG, embeddings, FAISS, tool calling, structured outputs, agents, LLM evaluation, Flask, FastAPI).
+- R8.22 Work happens in the tools companies use: IntelliJ IDEA, VS Code, PyCharm, Jupyter, Postman, DBeaver, Docker, GitHub pull requests and Actions, Jira-style tickets.

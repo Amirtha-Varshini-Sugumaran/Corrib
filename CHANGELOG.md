@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.0 (6 Dec 2026)
+- **Each role now uses exactly the stack on its CV.** Software Engineer work is Java: the startup Intern week (Talvessa reminders API) moved from Python/FastAPI to **Java 21 and Spring Boot** — four new Java coding tasks (java.time quiet hours, HMAC-signed tokens, deny-by-default access rules, idempotent webhooks), a Spring Boot cheat sheet, a Spring Data IDOR review and a multi-stage Maven Dockerfile review. AI/ML work stays Python.
+- **Live workspace rebuilt in Java.** The `corrib-workspace` reminders service is now a Spring Boot 3.5 / Maven project with Spring Data JPA (H2 locally, PostgreSQL with `./corrib up`), JUnit 5, Mockito, MockMvc and the AWS SDK for Java v2. Tickets LL-41 to LL-70 and their acceptance tests were rewritten for it.
+- **Week 4 practice repository in Java:** Maven `pom.xml`, `StockService`, a JUnit 5 test and a Java GitHub Actions workflow; the CI-failure exercise now reads a real Maven error.
+- **Company repositories:** Nimbrel moves to a Spring Boot + React + JWT + JPA/Hibernate + MySQL + Maven banking app (8 tickets, Intern to Senior); Quilvane gains 6 AI tickets for PyTorch, FAISS, RAG with structured outputs, tool-calling agents, LLM evaluation and Flask.
+- **Company tools:** briefs and repositories now name the tools teams use — IntelliJ IDEA (via JetBrains Gateway), VS Code, PyCharm, Jupyter, Postman, DBeaver, Docker, GitHub pull requests and Actions.
+- Guide: new table of the company repositories with each one's stack.
+
 ## 0.22.1 (6 Dec 2026)
 - Full audit of every question and task in the app (1,140 items): all 265 code checks pass against their reference solutions (Python, SQL, JavaScript, Java), every multiple-choice question has exactly one best answer, and every model answer passes its own marking guide.
 - Fixed: the Week 4 CI write-up marked down an answer that said “I changed it back”; that now counts as describing the fix.
