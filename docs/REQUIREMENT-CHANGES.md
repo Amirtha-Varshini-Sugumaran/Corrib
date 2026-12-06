@@ -4,11 +4,13 @@ Newest first. Each entry: date, what Amirtha asked for, and what changed in Corr
 
 | Date | Request | Effect |
 |---|---|---|
+| 5 Dec 2026 | Full specification (R8.1–R8.20): professional language; levels Intern→Principal unlock in order; private GitHub repos; app name Seravyn; real Irish workplace; prerequisites; skills tick only at 95%; interview for every company type; CV word-level readiness | In progress: name, level gating, skill ticks and wording done in 0.9.0; prerequisites panel, CV question bank and spoken practice in 0.10.0; 8 company types and experience level in 0.11.0; full ladder with work at every level in 0.12.0–0.14.0 professional interface in 0.15.0; every higher level a full five-day week in 0.16.0 |
+| 5 Dec 2026 | Use the three CVs for skills and work; senior levels add the skills those levels need | Done in 0.8.0 (skills and roles); senior work comes with the level rebuild |
 | 5 Dec 2026 | Guide: keep only what's needed | Done in 0.7.0: Guide keeps parts, saving, fixes and links only |
-| 5 Dec 2026 | New company names: unique and aesthetic, no place or land names, nothing similar to real companies | Rename every company (to do) |
+| 5 Dec 2026 | New company names: unique and aesthetic, no place or land names, nothing similar to real companies | Done in 0.8.0: Orivane Payments, Talvessa, Quilvane, Nimbrel Financial. App name: Amirtha to choose |
 | 5 Dec 2026 | A real office: several projects, lots of documents, a real company feel | Each company gets a wiki (PRDs, design docs, ADRs, runbooks, policies), several live projects and a team (to do) |
 | 5 Dec 2026 | No childish tasks: company-level work with big datasets and a large codebase | Rebuild work on large real open-source codebases and real public datasets (to do) |
-| 5 Dec 2026 | Re-read the CVs when asked and update the skills to match | Waiting for Amirtha's go-ahead |
+| 5 Dec 2026 | Re-read the CVs when asked and update the skills to match | Done in 0.8.0: skills and claims from the three 3 Dec CVs; roles cut to SWE, AI/ML, Support |
 | 5 Dec 2026 | DSA and SQL solved on LeetCode and HackerRank only, not inside Corrib; each day lists which problems to do | Done in 0.7.0: Daily plan (66 days, 136 LeetCode + 105 SQL) with prerequisites; in-app solving removed; Java DSA workspace dropped |
 | 5 Dec 2026 | Show prerequisites before each task | Prerequisites panel per task (to do) |
 | 5 Dec 2026 | Interviews must test everything: speaking, thinking, coding, soft skills, what interviewers expect; never freeze or say "I don't know" | Interview rebuild: spoken answers, timed thinking, follow-ups, recovery phrases (to do) |
@@ -35,3 +37,11 @@ Newest first. Each entry: date, what Amirtha asked for, and what changed in Corr
 | 4 Dec 2026 | Corrib work unlocks matching interview tests (e.g. “8 REST APIs”) | Claim map and claim tests |
 | 4 Dec 2026 | Interview simulator with all rounds incl. DSA and pair programming, speaking practice | Interview Room, later merged into Corrib |
 | 4 Dec 2026 | A production-like day-to-day simulator from intern up, startup to MNC, real tools | Corrib created |
+| 6 Dec 2026 | Make the interface look professional | Done in 0.15.0 |
+| 6 Dec 2026 | Deepen Engineer I–Principal weeks to full five-day weeks | Done in 0.16.0 (141 tasks above Graduate) |
+| 6 Dec 2026 | Graduate weeks for AI/ML, Support and startup SWE; work for every Graduate CV claim | Done in 0.17.0 (45 tasks, 15 code tasks) |
+| 6 Dec 2026 | Staff and Principal for the AI/ML and Support tracks | Done in 0.18.0 (40 tasks) |
+| 6 Dec 2026 | R8.18: a basic-to-production test for every skill, ticked only at 95% | Done in 0.19.0 (75 new skill tests, 300 questions; all 207 skills have a test path) |
+| 6 Dec 2026 | R8.12: STAR+L stories on all behavioural themes | Done in 0.20.0 (34 themes, STAR+L, spoken practice) |
+| 6 Dec 2026 | R8.19: interview readiness for every word on the CVs | Done in 0.21.0 (165 questions, 60 groups, readiness per CV) |
+| 6 Dec 2026 | Interview loops for senior, staff and lead roles | Done in 0.22.0 (9 rounds, loops for 3 roles × 8 styles) |
