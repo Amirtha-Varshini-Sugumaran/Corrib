@@ -92,3 +92,7 @@ The source of truth for what Corrib must do. The live tracker with statuses is t
 **Added 6 Dec 2026**
 - R8.21 Each role uses exactly the stack on its CV: Software Engineer in Java (Spring Boot, JPA/Hibernate, React, REST + JWT, PostgreSQL/MySQL, Maven, JUnit + Mockito, Docker, GitHub Actions, AWS); AI/ML in Python (PyTorch, scikit-learn, pandas, NumPy, RAG, embeddings, FAISS, tool calling, structured outputs, agents, LLM evaluation, Flask, FastAPI).
 - R8.22 Work happens in the tools companies use: IntelliJ IDEA, VS Code, PyCharm, Jupyter, Postman, DBeaver, Docker, GitHub pull requests and Actions, Jira-style tickets.
+- R8.23 Cloud (AWS) is learnt and proved hands-on at €0: everything runs in LocalStack in a Codespace or in AWS's free no-card sandboxes; never a paid account, a card or real keys.
+- R8.24 Every line of the three CVs has at least one ticket in a repository that proves it (schema, React, production support, classification metrics, churn/revenue models, Airflow/Kafka/dbt, model deployment on AWS, support tooling).
+- R8.25 DevOps, Cloud, Hibernate and Computer Science foundations each go from the basics to the senior levels, with hands-on tickets and skill tests.
+- R8.26 Work done in the GitHub repositories counts in Seravyn: each repository ticket is listed with its level and is verified by a code (auto-checked) or by acceptance points plus a pull request link (reviewed).

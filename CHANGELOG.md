@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.26.0 (14 Dec 2026)
+- **GitHub tickets in Seravyn:** Interview → GitHub tickets lists all 97 tickets from the five repositories by company and level. 46 are auto-checked: paste the code from `./corrib verify` or `./lab check`. The rest are reviewed: tick every acceptance point and link your pull request. Generated from the ticket files by `tools/build_repo_tickets.py`.
+- **DevOps, Graduate to Principal:** DEV-501 to DEV-509 in `glenmore-cloud-lab` (Git workflow, production Dockerfile, CI/CD with build-once and approval, Kubernetes on minikube, Terraform with tflocal, Prometheus/Grafana with an SLO, blue/green and DORA metrics, DevSecOps with gitleaks/Trivy/SBOM, platform strategy). Automatic checks for DEV-501 to DEV-508.
+- **Cloud, Senior to Principal:** CLD-414 landing zone and SCPs, CLD-415 DR game day, CLD-416 EventBridge + Step Functions saga, CLD-417 FinOps analysis, CLD-418 7 Rs migration plan and governance. Automatic checks for all five.
+- **Hibernate in depth:** NIM-115 (N+1, persistence context, statement-count test), NIM-116 (@Transactional propagation, rollback rules, self-invocation), NIM-117 (proving locking under load), NIM-118 (batching, projections, second-level cache).
+- **Computer Science foundations:** new `cs-foundations` module in `corrib-workspace` with CS-1 to CS-6 (Big-O, LRU cache, thread-safe ledger without deadlock, bounded buffer, index range queries, consistent hashing). `./corrib verify CS-n` runs JUnit acceptance tests, including speed and concurrency tests.
+- **29 new skill tests:** 9 DevOps, 5 Cloud (Senior+), 6 Hibernate, 9 CS foundations. 254 skills and 123 skill tests in total.
+- Checks: every new automatic check was run against reference answers (all pass) and against an empty or wrong start (all fail cleanly). The live parts that need Docker, minikube or Prometheus are only checked when those are running.
+
+## 0.25.0 (14 Dec 2026)
+- **Linux:** 7 tickets in `glenmore-cloud-lab` (LNX-101 to LNX-107, Intern to Engineer II) on a practice server built by `./lab linux-setup`: files and folders, permissions, reading logs with grep/awk/sort/uniq, a disk-full incident, processes and ports, a Bash script with cron, and users/groups/sudo/SSH keys. Every ticket has an automatic check (`./lab check LNX-1xx`), all verified against reference answers.
+- **AI-assisted development:** LL-80 in `corrib-workspace`: an AI-written invoice calculator with green CI but wrong answers (double for money, wrong rounding, case-sensitive plans, no input checks, a weak test). You review it, write the review, fix it and write real tests; `./corrib verify LL-80` checks all of it. New team guide `docs/ai-assisted-development.md`.
+- **Lucidchart:** TAL-314 (six Lucidchart support cases and a swimlane escalation flowchart), an ER diagram in NIM-109 and an AWS architecture diagram in CLD-413: exactly three documents, so it fits the free plan. diagrams.net is the no-login alternative.
+- 7 new skill tests (5 Linux, AI-assisted development, Lucidchart).
+
+## 0.24.0 (14 Dec 2026)
+- **Free AWS cloud lab:** new private repository `glenmore-cloud-lab` with 13 tickets (CLD-401 to CLD-413, Intern to Senior): CLI and regions, least-privilege IAM, S3 with versioning/encryption/presigned URLs, Lambda + DynamoDB, SNS/SQS with a dead-letter queue, CloudFormation, API Gateway, Secrets Manager/SSM, VPC networking, ECR/ECS Fargate, CloudWatch and cost, GitHub Actions OIDC, and a Well-Architected review. It runs in LocalStack inside a Codespace: **€0, no AWS account, no card**. `./lab check CLD-xxx` prints a code for Seravyn.
+- **14 cloud skill tests** (pass at 95%) in the Skills checklist, each linked to its lab ticket.
+- **Nimbrel (Java):** NIM-109 database schema (JDL, Liquibase, constraints, EXPLAIN), NIM-110 React payees page with Vitest, NIM-111 statement page and CSV, NIM-112 multi-tenant branches and roles, NIM-113 production incidents (find the root cause in real logs on branch `release/2.1`), NIM-114 code review of a pull request with planted security and design problems.
+- **Quilvane (Python):** QUI-213 classification with precision, recall and F1 on medical data, QUI-214 churn and revenue models with scikit-learn, QUI-215 Kafka → Postgres → dbt → Airflow, QUI-216 deploying a model to S3/Lambda/API Gateway in the cloud lab, QUI-217 pipeline components and MLflow.
+- **Talvessa (Support):** TAL-307 to TAL-313 with real data files: ServiceNow, Windows event logs, Active Directory review, VPN/DHCP networking, M365 mail (SPF/DKIM/DMARC, bounces, headers), a broken Flask/Docker service, and hardware/remote support.
+- Live workspace: `./corrib verify` now runs acceptance tests correctly (`-Dacceptance.exclude=none`); all seven Java reference answers pass in GitHub Actions.
+
 ## 0.23.0 (6 Dec 2026)
 - **Each role now uses exactly the stack on its CV.** Software Engineer work is Java: the startup Intern week (Talvessa reminders API) moved from Python/FastAPI to **Java 21 and Spring Boot** — four new Java coding tasks (java.time quiet hours, HMAC-signed tokens, deny-by-default access rules, idempotent webhooks), a Spring Boot cheat sheet, a Spring Data IDOR review and a multi-stage Maven Dockerfile review. AI/ML work stays Python.
 - **Live workspace rebuilt in Java.** The `corrib-workspace` reminders service is now a Spring Boot 3.5 / Maven project with Spring Data JPA (H2 locally, PostgreSQL with `./corrib up`), JUnit 5, Mockito, MockMvc and the AWS SDK for Java v2. Tickets LL-41 to LL-70 and their acceptance tests were rewritten for it.

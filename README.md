@@ -9,15 +9,16 @@ You work through realistic weeks at fictional Dublin companies (a startup, a sca
 
 Seravyn is a training tool. The companies and people are fictional; it is not employment and it cannot guarantee a job offer.
 
-## What's inside (version 0.23.0)
+## What's inside (version 0.26.0)
 
 | Part | What it does |
 |---|---|
 | Work | 32 weeks, 407 tasks, seven levels (Intern, Graduate, Engineer I, Engineer II, Senior, Staff, Principal) for all three roles. Each level opens when every claim of the level below is at 95%. Every task shows its prerequisites first. Software Engineer work is in Java and Spring Boot, AI/ML work in Python. Code tasks run in the browser (Python, SQL, JavaScript) or in an online Java compiler; LIVE tickets run in real repositories in GitHub Codespaces. |
-| Interview | Claim tests (95%), 75 skill tests, and interview loops for eight company types at two levels: current level (about 2 years) and Senior and above, with a hiring debrief. |
+| Interview | Claim tests (95%), 123 skill tests (cloud, Linux, DevOps, Hibernate, CS foundations and more), and a GitHub tickets list with all 97 repository tickets, and interview loops for eight company types at two levels: current level (about 2 years) and Senior and above, with a hiring debrief. |
 | Daily plan | 66 days of DSA and SQL practice solved on LeetCode and HackerRank (136 and 105 problems), concepts first. |
-| Skills | 207 skills from your CVs and the levels above; each ticks only after its test at 95% (DSA and SQL: accepted solutions). |
+| Skills | 254 skills from your CVs and the levels above; each ticks only after its test at 95% (DSA and SQL: accepted solutions). |
 | My CV | Experience level, claims by level, 34 STAR+L story themes with spoken practice, and a 165-question CV bank with readiness per CV. |
+| Repositories | Five private GitHub repositories with real code and tickets: `corrib-workspace` (Java live work), `nimbrel-online-banking` (Spring Boot + React banking), `quilvane-recommendations` (Python AI/ML), `talvessa-booking` (support) and `glenmore-cloud-lab` (AWS in LocalStack: €0, no card). |
 | Guide | Saving progress, troubleshooting and links. |
 
 ## How it runs
@@ -32,6 +33,10 @@ Seravyn is a training tool. The companies and people are fictional; it is not em
 ```
 index.html            page, styles and layout
 app.js                the engine (screens, scoring, sync)
+data/sktests-4.js     Cloud (AWS) skill tests
+data/sktests-5.js     Linux, AI-assisted development and Lucidchart skill tests
+data/sktests-6.js     DevOps, Cloud (Senior+), Hibernate and CS foundations skill tests
+data/repo-tickets.js  the GitHub tickets list (generated)
 data/week1.js         Intern Week 1, CV claims, claim tests
 data/week2-5.js       Intern and Graduate weeks
 data/roles-*.js       Intern weeks by company size and role
