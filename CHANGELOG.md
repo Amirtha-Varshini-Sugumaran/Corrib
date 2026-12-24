@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.0 (24 Dec 2026)
+- New **Learn** tab: a study guide of 13 topics from basics to production. It links only to the ten learning sites Amirtha chose (OS Visualized, Algo Lab, CS Visual Lab, Well-Structured Queries, Well-Kept Secrets, learnsystem.design, ML Visualizer, Neural Visualizer, Interactive Transformer, LabEx AWS): 202 exact lesson links, each with a "Mark studied" tick, and Practise buttons that lead to Work, Interview, Skills, lessons and labs.
+- Five moving Seravyn lessons (10 lessons with quick checks) for topics the sites do not teach: Git and pull requests, Linux shell and logs, Docker and CI/CD, Spring Boot and Hibernate, the support ticket (ITSM).
+- New **Labs** tab, only where no chosen site has hands-on practice: a Linux terminal lab (6 challenges, root cause of failed transfers) and a Git lab (5 challenges, live commit graph).
+- Learn and Labs progress saves with the rest of your progress (and syncs when signed in).
+
 ## 0.26.0 (14 Dec 2026)
 - **GitHub tickets in Seravyn:** Interview → GitHub tickets lists all 97 tickets from the five repositories by company and level. 46 are auto-checked: paste the code from `./corrib verify` or `./lab check`. The rest are reviewed: tick every acceptance point and link your pull request. Generated from the ticket files by `tools/build_repo_tickets.py`.
 - **DevOps, Graduate to Principal:** DEV-501 to DEV-509 in `glenmore-cloud-lab` (Git workflow, production Dockerfile, CI/CD with build-once and approval, Kubernetes on minikube, Terraform with tflocal, Prometheus/Grafana with an SLO, blue/green and DORA metrics, DevSecOps with gitleaks/Trivy/SBOM, platform strategy). Automatic checks for DEV-501 to DEV-508.
