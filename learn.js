@@ -168,4 +168,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lxc],[data
  if(d.lxq){const {c,l}=curLesson();const [i,j]=d.lxq.split(':').map(Number);const a=UI.q[l.key]||(UI.q[l.key]={});a[i]=j;const was=lessonDone(l);lessonView(c,l,false);if(!was&&lessonDone(l))SVL.view();return}
  if(d.lxb){S.lb=d.lxb;A().save();SVL.labsView();return}});
 document.addEventListener('keydown',e=>{const S=window.SVAPP&&A().S();if(!S||S.tab!=='learn'||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=document.querySelector(`[data-lxs="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}}});
+/* shared with tasklearn.js */
+SVL._={revOf:code=>{buildRev();return reverse[code]||[]},SITES,CO,GT,gItems,drawStage,tgt,tabNums,lessonDone,P2};
 })();
