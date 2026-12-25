@@ -1,4 +1,4 @@
 /* Guide page data. Update version, date and the latest note with every release; full history is in CHANGELOG.md. */
 (function(){
-window.CGUIDE={version:'0.28.0',updated:'25 December 2026',latest:'New: study, then use it. Every lesson in Learn now leads to the real task where you use it (a Work task, a GitHub ticket, a lab or a skill test), and it counts as done only after you finish that task. Work tasks show what to study first. New in Learn: Start here, a step-by-step path from Git to production for complete beginners.'};
+window.CGUIDE={version:'0.29.0',updated:'25 December 2026',latest:'New: learn first, inside every task. Each Work task and GitHub ticket now starts with the lessons for exactly what it uses (Java, Spring Boot, Git, SQL, Docker, support tools, pandas, React…): what to learn, code, what is important, what to say in an interview, links to good sites, and a quick check. The task opens when its lessons are learned. The Learn tab shows your next tasks and what you learn in each, plus extra study by level, from Intern up.'};
 })();
