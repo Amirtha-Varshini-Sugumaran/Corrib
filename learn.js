@@ -37,7 +37,48 @@ const lessonDone=l=>!!P().lp[l.key];
 const courseDone=c=>c.lessons.filter(lessonDone).length;
 const P2=()=>{const S=P();S.lst=S.lst||{};return S};
 const gItems=t=>t.stages.flatMap(x=>x[1]);const gDone=t=>gItems(t).filter(i=>P2().lst[i.u]).length;
-SVL.count=()=>{const a=allLessons(),g=GT.flatMap(gItems),u=[...new Set(g.map(i=>i.u))];return `${a.filter(lessonDone).length+u.filter(x=>P2().lst[x]).length}/${a.length+u.length}`};
+SVL.count=()=>{const a=allLessons(),seen={},g=[];GT.forEach(t=>gItems(t).forEach(i=>{if(!seen[i.u]){seen[i.u]=1;g.push([t.id,i])}}));return `${a.filter(lessonApplied).length+g.filter(([tid,i])=>itemApplied(tid,i)).length}/${a.length+g.length}`};
+/* ---------- study → use it in work ---------- */
+const USE={};let PATH=[];
+SVL.use=m=>{Object.entries(m).forEach(([k,v])=>{USE[k]=Object.assign(USE[k]||{},v)})};
+SVL.path=p=>{PATH=p};
+const usesOf=(tid,title)=>(USE[tid]||{})[title]||[];
+const lessonUses=l=>usesOf(l.course,l.title);
+function tgt(code){const a=A(),S=a.S(),i=code.indexOf(':'),kind=code.slice(0,i),id=code.slice(i+1);
+ if(kind==='t'){const t=a.tById&&a.tById(id);if(!t)return null;const x=a.DAYS[t.gd],w=x.w;const done=!!S.done[id];const first=a.DAYS.findIndex(y=>y.wi===x.wi);const lvOpen=a.dayOpen(first),open=a.dayOpen(t.gd);
+  const where=`${w.level||'Intern'} · ${w.role==='All roles'?'Week 1':w.role} · ${(w.company||w.name||'').split(' · ')[0]}`;
+  return {code,kind:'Work task',title:t.title,sub:where+' · '+(x.d.name||x.d.day||'')+' '+(t.time||''),done,open,why:open?'':lvOpen?`Opens on ${x.d.name||x.d.day||'a later day'} of this week: finish the days before it in Work first`:'Opens when you reach '+(w.level||'Intern'),attrs:`data-t="${esc(id)}" data-gt="1"`}}
+ if(kind==='g'||kind==='k'){const tid=(kind==='g'?'G-':'')+id;const T=(a.TESTS||{})[tid];if(!T)return null;
+  return {code,kind:kind==='g'?'GitHub ticket':'Skill test',title:(kind==='g'?id+': ':'')+T.title,sub:kind==='g'?((T.steps[0]||{}).repo||'')+' · '+((T.steps[0]||{}).level||''):'Pass at 95%',done:!!a.ready(tid),open:true,why:'',attrs:`data-gotest="${esc(tid)}"`}}
+ if(kind==='l'){const lab=SVL.labs.find(x=>x.id===id);if(!lab)return null;const ch=lab.challenges||[];const d=ch.filter(c=>S.lab&&S.lab[lab.id+':'+c.id]).length;
+  return {code,kind:'Lab',title:lab.title,sub:`${d}/${ch.length} challenges`,done:ch.length>0&&d===ch.length,open:true,why:'',attrs:`data-lxgo="${esc(id)}"`}}
+ return null}
+const usedIn=codes=>codes.map(tgt).filter(Boolean);
+const anyDone=codes=>usedIn(codes).some(x=>x.done);
+const itemApplied=(tid,i)=>!!P2().lst[i.u]&&anyDone(usesOf(tid,i.title));
+const lessonApplied=l=>lessonDone(l)&&anyDone(lessonUses(l));
+function useHTML(codes,studied,label){const xs=usedIn(codes);if(!xs.length)return '';const ok=xs.some(x=>x.done);
+ const head=ok?'<b class="use-ok">Done ✓ You studied it and used it in real work.</b>':studied?'<b class="use-now">Now use it. Finish one of these to complete the lesson:</b>':`<span class="mut">${label||'Where you will use it:'}</span>`;
+ return `<div class="use${studied&&!ok?' now':''}${ok?' ok':''}">${head}<div class="use-row">${xs.map(x=>`<button class="use-c${x.done?' dn':''}${x.open?'':' lk'}" ${x.open?x.attrs:'disabled'} title="${esc(x.why||'Open it')}"><small>${esc(x.kind)}${x.done?' · done ✓':x.open?'':' · 🔒'}</small><b>${esc(x.title)}</b><small>${esc(x.open?x.sub:x.why)}</small></button>`).join('')}</div></div>`}
+/* lessons that a task or ticket needs: shown as "Study first" on the Work task */
+const reverse={};let revBuilt=false;
+function buildRev(){if(revBuilt)return;revBuilt=true;
+ GT.forEach(t=>gItems(t).forEach(i=>usesOf(t.id,i.title).forEach(c=>{(reverse[c]=reverse[c]||[]).push({g:t,i})})));
+ Object.values(CO).forEach(c=>c.lessons.forEach(l=>lessonUses(l).forEach(code=>{(reverse[code]=reverse[code]||[]).push({c,l})})))}
+SVL.studyFirst=code=>{buildRev();const rs=reverse[code]||[];if(!rs.length)return '';const S=P2();const seen={};
+ const li=rs.filter(r=>{const k=r.i?r.i.u:r.l.key;if(seen[k])return false;seen[k]=1;return true}).slice(0,6).map(r=>{
+  if(r.i){const on=!!S.lst[r.i.u];return `<li class="${on?'dn':''}"><span class="lg-site">${esc(SITES[r.i.k].n)}</span><a href="${esc(r.i.u)}" target="_blank" rel="noopener">${esc(r.i.title)}</a><button class="lg-tick${on?' on':''}" data-lxg="${esc(r.i.u)}">${on?'Studied ✓':'Mark studied'}</button></li>`}
+  const on=lessonDone(r.l);return `<li class="${on?'dn':''}"><span class="lg-site">Seravyn lesson</span><span>${esc(r.c.title)}: ${esc(r.l.title)}</span><button class="lg-tick${on?' on':''}" data-lxo="${esc(r.l.key)}">${on?'Studied ✓':'Open lesson'}</button></li>`}).join('');
+ const all=rs.every(r=>r.i?S.lst[r.i.u]:lessonDone(r.l));
+ return `<section class="pre sf"><h3>Study first ${all?'✓':''}</h3><p class="mut" style="margin:2px 0 6px">Learn the idea, then come back and do this task. Finishing the task completes these lessons in Learn.</p><ol class="lg-list sm">${li}</ol></section>`};
+/* the beginner's path, Git to production */
+function stepInfo(s){if(s[0]==='c'){const [cid,n]=s[1].split('/');const c=CO[cid];const l=c&&c.lessons[+n];if(!l)return null;return {title:`${c.title}: ${l.title}`,site:'Seravyn lesson',studied:lessonDone(l),codes:lessonUses(l),open:`<button class="btn sm" data-lxo="${esc(l.key)}">${lessonDone(l)?'Open again':'Start the lesson'}</button>`,done:lessonApplied(l)}}
+ const t=GT.find(x=>x.id===s[1]);const i=t&&gItems(t).find(x=>x.title===s[2]);if(!i)return null;const st=!!P2().lst[i.u];
+ return {title:i.title,site:SITES[i.k].n,studied:st,codes:usesOf(t.id,i.title),open:`<a class="btn sm ghost" href="${esc(i.u)}" target="_blank" rel="noopener">Open on ${esc(SITES[i.k].n)} ↗</a><button class="lg-tick${st?' on':''}" data-lxg="${esc(i.u)}">${st?'Studied ✓':'Mark studied'}</button>`,done:itemApplied(t.id,i)}}
+function pathView(){const w=document.querySelector('#win');const steps=PATH.flatMap((st,si)=>st[1].map(s=>({si,s,inf:stepInfo(s)}))).filter(x=>x.inf);const d=steps.filter(x=>x.inf.done).length;const cur=steps.findIndex(x=>!x.inf.done);let n=0;
+ w.innerHTML=`<div class="lx-body"><h2>Start here: from Git to production</h2><p>Never used Git, servers or the cloud? Follow these steps in order. Each step is <b>learn it</b>, then <b>use it in a real task</b>. A step is done only when the task is finished.</p><div class="lx-prog">${steps.map(x=>`<i class="${x.inf.done?'on':''}"></i>`).join('')}</div><p class="mut">${d} of ${steps.length} steps done.</p>
+ ${PATH.map((st,si)=>`<section class="lg-st"><h3>${si+1}. ${esc(st[0])}</h3><ol class="pth">${steps.filter(x=>x.si===si).map(x=>{const k=steps.indexOf(x),inf=x.inf;n++;return `<li class="${inf.done?'dn':''}${k===cur?' cur':''}"><div class="pth-h"><span class="pth-n">${inf.done?'✓':n}</span><div><b>${esc(inf.title)}</b><small>${esc(inf.site)}${k===cur?' · you are here':''}</small></div></div><div class="pth-a"><span class="pth-l">1. Learn it</span>${inf.open}</div><div class="pth-a"><span class="pth-l">2. Use it</span>${useHTML(inf.codes,inf.studied,'Study it first, then do one of these:')}</div></li>`}).join('')}</ol></section>`).join('')}
+ <div class="lx-nav"><span></span><span></span><button class="btn" data-lxt="${(GT[0]||{}).id}">Then: the full study guide →</button></div></div>`}
 SVL.labCount=()=>{const S=P();let d=0,n=0;SVL.labs.forEach(l=>(l.challenges||[]).forEach(c=>{n++;if(S.lab[l.id+':'+c.id])d++}));return `${d}/${n}`};
 
 /* ---------- SVG stage ---------- */
@@ -80,20 +121,21 @@ SVL.draw=drawStage;
 const UI={q:{},sel:null,lab:null};
 function curLesson(){const S=P();const c=CO[S.lc]||CO[(TR[0]||{courses:[]}).courses[0]];if(!c)return {};S.lc=c.id;const l=c.lessons.find(x=>x.id===S.ll)||c.lessons[0];S.ll=l.id;return {c,l}}
 function sideHTML(cur){const S=P2();
- const g=`<h3>Study guide</h3><p class="note">Each topic lists the best lessons from your chosen learning sites, from basics to production. Study there, tick it here, then practise it in Seravyn.</p>${GT.map(t=>{const d=gDone(t),n=gItems(t).length;return `<button class="lx-c${cur==='g:'+t.id?' on':''}" data-lxt="${t.id}"><b>${esc(t.title)}</b><small>${d}/${n} studied</small><span class="lx-bar"><i style="width:${n?100*d/n:0}%"></i></span></button>`}).join('')}`;
- const own=TR.length?`<h3 style="margin-top:18px">Seravyn lessons</h3><p class="note">Moving lessons for topics the sites do not teach: Git, Linux, Docker and CI/CD, Spring and Hibernate, IT support.</p>${TR.map(t=>{const cs=t.courses.map(id=>CO[id]);return cs.map(x=>`<button class="lx-c${cur==='c:'+x.id?' on':''}" data-lxc="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.level)} · ${courseDone(x)}/${x.lessons.length}</small><span class="lx-bar"><i style="width:${100*courseDone(x)/x.lessons.length}%"></i></span></button>`).join('')}).join('')}`:'';
+ const g=`${PATH.length?`<button class="lx-c lx-start${cur==='p'?' on':''}" data-lxp="1"><b>Start here: Git to production</b><small>Learn it, then use it in a real task</small></button>`:''}<h3>Study guide</h3><p class="note">Study on your chosen sites, tick it, then finish the task that uses it. Only then is it done.</p>${GT.map(t=>{const n=gItems(t).length,d=gItems(t).filter(i=>itemApplied(t.id,i)).length;return `<button class="lx-c${cur==='g:'+t.id?' on':''}" data-lxt="${t.id}"><b>${esc(t.title)}</b><small>${d}/${n} done · ${gDone(t)} studied</small><span class="lx-bar"><i style="width:${n?100*d/n:0}%"></i></span></button>`}).join('')}`;
+ const own=TR.length?`<h3 style="margin-top:18px">Seravyn lessons</h3><p class="note">Moving lessons for topics the sites do not teach: Git, Linux, Docker and CI/CD, Spring and Hibernate, IT support.</p>${TR.map(t=>{const cs=t.courses.map(id=>CO[id]);return cs.map(x=>`<button class="lx-c${cur==='c:'+x.id?' on':''}" data-lxc="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.level)} · ${x.lessons.filter(lessonApplied).length}/${x.lessons.length} done</small><span class="lx-bar"><i style="width:${100*x.lessons.filter(lessonApplied).length/x.lessons.length}%"></i></span></button>`).join('')}).join('')}`:'';
  return `<div class="lx-side">${g}${own}</div>`}
 function guideView(t){const S=P2();const w=document.querySelector('#win');const all=gItems(t),d=gDone(t);
- w.innerHTML=`<div class="lx-body"><h2>${esc(t.title)}</h2><p>${fmt(t.why)}</p><div class="lx-prog">${all.map(i=>`<i class="${S.lst[i.u]?'on':''}"></i>`).join('')}</div><p class="mut">${d} of ${all.length} studied. Each link opens in a new tab. Some sites need a bigger screen; the transformer one needs a recent Chrome or Firefox.</p>
- ${t.stages.map(([name,items])=>`<section class="lg-st"><h3>${esc(name)}</h3><ol class="lg-list">${items.map(i=>{const on=!!S.lst[i.u];return `<li class="${on?'dn':''}"><span class="lg-site">${esc(SITES[i.k].n)}</span><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.note?`<small>${esc(i.note)}</small>`:''}<button class="lg-tick${on?' on':''}" data-lxg="${esc(i.u)}" aria-pressed="${on}">${on?'Studied ✓':'Mark studied'}</button></li>`}).join('')}</ol></section>`).join('')}
+ w.innerHTML=`<div class="lx-body"><h2>${esc(t.title)}</h2><p>${fmt(t.why)}</p><div class="lx-prog">${all.map(i=>`<i class="${itemApplied(t.id,i)?'on':S.lst[i.u]?'half':''}"></i>`).join('')}</div><p class="mut">${d} of ${all.length} studied · <b>${all.filter(i=>itemApplied(t.id,i)).length} done</b> (studied and used in a task). Each link opens in a new tab. Some sites need a bigger screen; the transformer one needs a recent Chrome or Firefox.</p>
+ ${t.stages.map(([name,items])=>`<section class="lg-st"><h3>${esc(name)}</h3><ol class="lg-list">${items.map(i=>{const on=!!S.lst[i.u];return `<li class="${itemApplied(t.id,i)?'dn':''}"><span class="lg-site">${esc(SITES[i.k].n)}</span><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.note?`<small>${esc(i.note)}</small>`:''}<button class="lg-tick${on?' on':''}" data-lxg="${esc(i.u)}" aria-pressed="${on}">${on?'Studied ✓':'Mark studied'}</button>${useHTML(usesOf(t.id,i.title),on)}</li>`}).join('')}</ol></section>`).join('')}
  <section class="lg-st lg-pr"><h3>Practise it in Seravyn</h3><p class="mut">Reading is not enough. Prove it with real work.</p><div class="row">${t.practise.map(([lab,kind,v])=>kind==='tab'?`<button class="btn sm" data-tab="${v}">${esc(lab)}</button>`:kind==='course'?`<button class="btn sm" data-lxc="${v}">${esc(lab)}</button>`:`<button class="btn sm" data-lxgo="${v}">${esc(lab)}</button>`).join('')}</div></section>
  ${(()=>{const i=GT.indexOf(t),nx=GT[i+1];return nx?`<div class="lx-nav"><span></span><span></span><button class="btn" data-lxt="${nx.id}">Next topic: ${esc(nx.title)} →</button></div>`:''})()}</div>`}
-SVL.view=function(){const S=P2();if(!S.lm||(S.lm==='g'&&!GT.find(t=>t.id===S.lg))){S.lm='g';S.lg=(GT[0]||{}).id}
+SVL.view=function(){const S=P2();if(!S.lpv&&PATH.length){S.lpv=1;S.lm='p'}if(!S.lm||(S.lm==='g'&&!GT.find(t=>t.id===S.lg))){S.lm='g';S.lg=(GT[0]||{}).id}
+ if(S.lm==='p'&&PATH.length){document.querySelector('#view').innerHTML=`<div class="grid"><aside class="side">${sideHTML('p')}</aside><section class="win" id="win" aria-live="polite"></section></div>`;pathView();return}
  if(S.lm==='g'&&GT.length){const t=GT.find(x=>x.id===S.lg);document.querySelector('#view').innerHTML=`<div class="grid"><aside class="side">${sideHTML('g:'+t.id)}</aside><section class="win" id="win" aria-live="polite"></section></div>`;guideView(t);return}
  const {c,l}=curLesson();if(!c){document.querySelector('#view').innerHTML='<p class="note">No lessons yet.</p>';return}
  document.querySelector('#view').innerHTML=`<div class="grid"><aside class="side">${sideHTML('c:'+c.id)}</aside><section class="win" id="win" aria-live="polite"></section></div>`;lessonView(c,l,false)};
 function lessonView(c,l,anim){const S=P();const k=l.key;const st=(S.ls=S.ls||{})[k]||0;const steps=l.steps,n=steps.length;const atQ=st>=n;const w=document.querySelector('#win');
- const nav=`<div class="lx-top"><div class="lx-crumb">${esc(c.title)} · lesson ${l.n+1} of ${c.lessons.length}</div><div class="lx-ls">${c.lessons.map((x,i)=>`<button class="lx-dot${x.id===l.id?' on':''}${lessonDone(x)?' dn':''}" data-lxl="${x.id}" title="${esc(x.title)}" aria-label="Lesson ${i+1}: ${esc(x.title)}">${i+1}</button>`).join('')}</div></div>`;
+ const nav=`<div class="lx-top"><div class="lx-crumb">${esc(c.title)} · lesson ${l.n+1} of ${c.lessons.length}</div><div class="lx-ls">${c.lessons.map((x,i)=>`<button class="lx-dot${x.id===l.id?' on':''}${lessonApplied(x)?' dn':''}" data-lxl="${x.id}" title="${esc(x.title)}" aria-label="Lesson ${i+1}: ${esc(x.title)}">${i+1}</button>`).join('')}</div></div>`;
  const prog=`<div class="lx-prog">${steps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}<i class="${atQ?'on':''} q"></i></div>`;
  if(!atQ){const s=steps[st];w.innerHTML=`${nav}<div class="lx-body"><h2>${esc(l.title)}</h2>${prog}<div class="lx-stage" id="lxs"></div><div class="lx-cap"><p>${fmt(s.p)}</p>${s.code?`<pre class="lx-code">${esc(s.code)}</pre>`:''}${s.tip?`<p class="lx-tip"><b>In real jobs</b> ${fmt(s.tip)}</p>`:''}</div><div class="lx-nav"><button class="btn ghost" data-lxs="-1" ${st?'':'disabled'}>← Back</button><span class="mut">Step ${st+1} of ${n}</span><button class="btn" data-lxs="1">${st===n-1?'Quick check →':'Next →'}</button></div></div>`;
   const stage=w.querySelector('#lxs');if(s.s&&s.s.length){const keep=UI.stageKey===k&&UI.stageEl;if(keep){stage.replaceWith(UI.stageEl);UI.stageEl.id='lxs'}const el=keep?UI.stageEl:stage;drawStage(el,s.s,anim&&keep);UI.stageEl=el;UI.stageKey=k}else{stage.remove();UI.stageEl=null;UI.stageKey=null}
@@ -101,7 +143,7 @@ function lessonView(c,l,anim){const S=P();const k=l.key;const st=(S.ls=S.ls||{})
  UI.stageEl=null;UI.stageKey=null;
  const qs=l.q||[];const ans=UI.q[k]||(UI.q[k]={});const all=qs.every((q,i)=>ans[i]===0);
  w.innerHTML=`${nav}<div class="lx-body"><h2>${esc(l.title)} · quick check</h2>${prog}${qs.map((q,i)=>{const ord=q.a.map((_,j)=>j).sort((a,b)=>((a*7+i*3+k.length)%5)-((b*7+i*3+k.length)%5));return `<div class="lx-q"><p><b>${i+1}.</b> ${fmt(q.q)}</p><div class="opts">${ord.map(j=>{const picked=ans[i]===j,done=ans[i]===0;const cls='opt'+(picked&&j===0?' good':'')+(picked&&j!==0?' bad':'');return `<button class="${cls}" data-lxq="${i}:${j}" ${done?'disabled':''}>${fmt(q.a[j])}${picked&&q.why&&j===0?`<span class="fb">${fmt(q.why)}</span>`:''}${picked&&j!==0?`<span class="fb">Not quite. Try again.</span>`:''}</button>`}).join('')}</div></div>`}).join('')}
- ${all?`<div class="res"><div class="verdict r">Lesson done</div><p>${esc(l.done||'Nice work. The idea will come back in the Work tasks and interviews.')}</p></div>`:''}<div class="lx-nav"><button class="btn ghost" data-lxs="-1">← Back to the lesson</button><span></span>${all?nextBtn(c,l):''}</div></div>`;
+ ${all?`<div class="res"><div class="verdict ${lessonApplied(l)?'r':''}">${lessonApplied(l)?'Lesson done':'Studied. One more step'}</div><p>${esc(l.done||'')}</p>${useHTML(lessonUses(l),true)}</div>`:''}<div class="lx-nav"><button class="btn ghost" data-lxs="-1">← Back to the lesson</button><span></span>${all?nextBtn(c,l):''}</div></div>`;
  if(all&&!lessonDone(l)){P().lp[k]=Date.now();A().save();tabNums()}}
 function nextBtn(c,l){const nx=c.lessons[l.n+1];if(nx)return `<button class="btn" data-lxl="${nx.id}">Next lesson →</button>`;const t=TR.find(x=>x.id===c.track);const i=t.courses.indexOf(c.id);const nc=CO[t.courses[i+1]];return nc?`<button class="btn" data-lxc="${nc.id}">Next course: ${esc(nc.title)} →</button>`:'<span class="mut">Track complete</span>'}
 
@@ -114,9 +156,11 @@ SVL.labsView=function(){const S=P();const lab=SVL.labs.find(x=>x.id===S.lb)||SVL
  UI.lab={};try{lab.mount(document.querySelector('#labroot'),{done:(cid)=>{const S=P();if(!S.lab[lab.id+':'+cid]){S.lab[lab.id+':'+cid]=Date.now();A().save();tabNums();const b=document.querySelector(`[data-lxb="${lab.id}"] small`);if(b){const ch=lab.challenges||[];b.textContent=`${lab.level} · ${ch.filter(c=>S.lab[lab.id+':'+c.id]).length}/${ch.length}`}}},isDone:cid=>!!P().lab[lab.id+':'+cid],ui:UI.lab,esc,fmt})}catch(e){document.querySelector('#labroot').innerHTML=`<p class="hint">This lab could not start: ${esc(e.message)}</p>`}};
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lxc],[data-lxl],[data-lxs],[data-lxq],[data-lxb],[data-lxt],[data-lxg],[data-lxgo]');if(!b||b.disabled)return;const S=P2(),d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lxc],[data-lxl],[data-lxs],[data-lxq],[data-lxb],[data-lxt],[data-lxg],[data-lxgo],[data-lxp],[data-lxo]');if(!b||b.disabled)return;const S=P2(),d=b.dataset;
  if(d.lxt){S.lm='g';S.lg=d.lxt;A().save();SVL.view();document.querySelector('#win').scrollIntoView({block:'start',behavior:'smooth'});return}
- if(d.lxg){if(S.lst[d.lxg])delete S.lst[d.lxg];else S.lst[d.lxg]=Date.now();A().save();const y=window.scrollY;SVL.view();tabNums();window.scrollTo(0,y);return}
+ if(d.lxg){if(S.lst[d.lxg])delete S.lst[d.lxg];else S.lst[d.lxg]=Date.now();A().save();const y=window.scrollY;if(S.tab==='learn')SVL.view();else A().render();tabNums();window.scrollTo(0,y);return}
+ if(d.lxp){S.lm='p';S.tab='learn';A().save();A().render();window.scrollTo(0,0);return}
+ if(d.lxo){const [cid,lid]=d.lxo.split('/');if(!CO[cid])return;S.lm='c';S.tab='learn';S.lc=cid;S.ll=lid;A().save();A().render();window.scrollTo(0,0);return}
  if(d.lxgo){S.lb=d.lxgo;S.tab='labs';A().save();A().render();window.scrollTo(0,0);return}
  if(d.lxc){S.lm='c';S.tab='learn';S.lc=d.lxc;S.ll=CO[d.lxc].lessons[0].id;A().save();A().render();document.querySelector('#win').scrollIntoView({block:'start',behavior:'smooth'});return}
  if(d.lxl){S.ll=d.lxl;A().save();const {c,l}=curLesson();UI.stageEl=null;lessonView(c,l,false);document.querySelector('#win').scrollIntoView({block:'start',behavior:'smooth'});SVL.view();return}
