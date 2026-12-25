@@ -46,3 +46,33 @@
 .lab .term .ok{color:#93d6a3}.lab .term .er{color:#f3a59c}.lab .term .pr{opacity:.7}
 .gitg{overflow-x:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
 .lab .lab-ans .in{flex:1;min-width:200px}
+/* study → use it */
+.use{margin-top:8px;flex-basis:100%;font-size:13.5px}
+.use.now{background:var(--soft);border-radius:6px;padding:8px 10px}
+.use.ok .use-ok{color:var(--ok)}
+.use-now{color:var(--acc)}
+.use-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.use-c{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:44px;max-width:100%;flex:1 1 210px}
+.use-c b{font-size:13.5px;font-weight:600;line-height:1.3}
+.use-c small{color:var(--mut);font-size:12px}
+.use-c:hover:not(:disabled){border-color:var(--acc)}
+.use-c.dn{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--pan))}
+.use-c.lk{opacity:.6;cursor:not-allowed}
+.lg-list li>.use{grid-column:1/-1}
+.lx-prog i.half{background:color-mix(in srgb,var(--acc) 40%,transparent)}
+.lx-start{border-left:3px solid var(--acc)!important;background:var(--soft)}
+.pth{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pth>li{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--pan)}
+.pth>li.cur{border-color:var(--acc);box-shadow:inset 3px 0 var(--acc)}
+.pth>li.dn{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.pth-h{display:flex;gap:10px;align-items:flex-start}
+.pth-h small{display:block;color:var(--mut);font-size:12.5px}
+.pth-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:13px}
+li.dn .pth-n{background:var(--ok);color:#fff;border-color:var(--ok)}
+li.cur .pth-n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pth-a{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0 38px}
+.pth-a .use{margin-top:0}
+.pth-l{font-size:12.5px;font-weight:600;color:var(--mut);min-width:64px}
+.sf{border-left-color:var(--ok)}
+.lg-list.sm li{padding:6px 8px}
+@media(max-width:600px){.pth-a{margin-left:0}}
