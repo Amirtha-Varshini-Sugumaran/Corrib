@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.0 (25 Dec 2026)
+- **Learn first, inside every task.** Every Work task (all 407) and every GitHub ticket starts with the lessons it needs, then a quick check; the task opens only when they are learned. Lessons are ordered: the task's topics first, then the Seravyn moving lessons, then notes for the site lessons.
+- **188 topic lessons** written for the tasks, from Intern to Principal (Git, Java arrays to interfaces, java.time, JDBC, Spring Boot REST and layers, JUnit and Mockito, Docker, GitHub Actions, webhooks, JWT, tenant isolation, ITIL, networking, M365, pandas, scikit-learn, PyTorch, RAG and LLM guardrails, React, Power BI, incident command, hiring, strategy, DORA and more). Each has what to learn, a code example where it helps, what is important, an interview line, links to good sites and a quick check.
+- **Notes for all 195 lessons on the ten chosen sites**: what to study, what is important, and a quick check, shown inside the tasks that use them with a link to practise on the site.
+- **Learn tab** now shows how the flow works, your next tasks with the lessons in each, progress by level, and extra study (site lessons no task uses yet) by level, from Intern up.
+- A lesson is done when it is learned and a task that uses it is finished. Quick-check answers are shuffled.
+
 ## 0.28.0 (25 Dec 2026)
 - **Study, then use it.** Every lesson in Learn (all 202 site lessons and the 10 Seravyn lessons) now lists the real tasks where you use it: Work tasks, GitHub tickets, labs or skill tests. A lesson counts as done only when you have studied it **and** finished one of those tasks. Locked tasks say which day opens them.
 - **Study first** on Work tasks and GitHub tickets: the lessons that the task needs, with a Mark studied / Open lesson button.
