@@ -103,7 +103,7 @@ function learnHtml(st){return `<div class="lc">${st.blocks.map(b=>`<h3>${esc(b.h
 const why=st=>st.why?`<div class="why"><b>Why it matters</b>${fmt(st.why)}</div>`:'';
 function preHtml(st){if(!st||st.type==='learn')return'';const tl=(st.app||'').split(' · ')[0].trim(),tools=(window.CPRE||{});const tps=(st.topics||[]).filter(t=>TOPICS[t]);const sk=[];SK.forEach(g=>g.items.forEach(it=>{const k=it[2]||'';if(tps.some(t=>k==='t:'+t))sk.push(it[0])}));const cl=[...new Set(tps.map(t=>TOPICS[t][0]))].map(id=>CLAIMS.find(c=>c.id===id)).filter(Boolean);if(!tps.length&&!tools[tl])return'';return `<details class="pre" ${S.done[st.id]?'':'open'}><summary><b>Before you start</b></summary><dl class="meta">${tps.length?`<div><dt>Topics</dt><dd>${esc(tps.map(t=>TOPICS[t][1]).join('; '))}</dd></div>`:''}${sk.length?`<div><dt>Skills used</dt><dd>${esc([...new Set(sk)].slice(0,6).join('; '))}</dd></div>`:''}${tools[tl]?`<div><dt>Tool: ${esc(tl)}</dt><dd>${esc(tools[tl])}</dd></div>`:''}${cl.length?`<div><dt>CV line it builds</dt><dd>${esc(cl.map(c=>c.t).join(' · '))}</dd></div>`:''}</dl></details>`}
 function stepHtml(st,res,mode,ord){
- let h=preHtml(st);
+ let h=(window.SVL&&SVL.studyFirst?SVL.studyFirst(st.ticket?"g:"+st.ticket:"t:"+st.id):"")+preHtml(st);
  if(st.cards&&st.cards.length)h+=st.cards.map(c=>`<details class="ref card"><summary>Reference card: ${esc(c.title)}</summary>${learnHtml(c)}${c.il?`<p class="il">${fmt(c.il)}</p>`:''}</details>`).join('');
  if(st.meta)h+=`<dl class="meta">${st.meta.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>`;
  if(st.brief)h+=`<p class="brief">${fmt(st.brief)}</p>`;
@@ -335,5 +335,5 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('li[role=button]')){e.preventDefault();e.target.click()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.plan){const id=el.dataset.plan;if(el.checked)S.prac[id]={at:Date.now()};else delete S.prac[id];save();render()}});
 document.addEventListener('input',e=>{const el=e.target,id=el.id,sid=el.dataset&&el.dataset.sid;if(id==='ed'&&sid){S.code[sid]=el.value;save()}else if(id==='wr'&&sid){S.txt['w:'+sid]=el.value;save()}else if(id==='jout'&&sid){S.txt['j:'+sid]=el.value;save()}else if(el.dataset&&el.dataset.story){const s=S.story[el.dataset.story]||(S.story[el.dataset.story]={});s[el.dataset.f]=el.value;save()}else if(el.dataset&&el.dataset.mk!==undefined){U.m=[...document.querySelectorAll('[data-mk]')].filter(c=>c.checked).map(c=>+c.dataset.mk)}});
-window.SVAPP={S:()=>S,save,render,esc,fmt};render();syncUI();initCL();
+window.SVAPP={S:()=>S,save,render,esc,fmt,T:()=>TASKS,DAYS,dayOpen,tById,ready,TESTS};render();syncUI();initCL();
 }
