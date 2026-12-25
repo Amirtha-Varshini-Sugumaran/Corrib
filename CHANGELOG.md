@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0 (25 Dec 2026)
+- **Study, then use it.** Every lesson in Learn (all 202 site lessons and the 10 Seravyn lessons) now lists the real tasks where you use it: Work tasks, GitHub tickets, labs or skill tests. A lesson counts as done only when you have studied it **and** finished one of those tasks. Locked tasks say which day opens them.
+- **Study first** on Work tasks and GitHub tickets: the lessons that the task needs, with a Mark studied / Open lesson button.
+- **Start here: Git to production**: a 24-step path for complete beginners (Git, Linux, SQL, HTTP, Spring and Hibernate, Docker and CI/CD, production support, AWS). Each step is "learn it", then "use it in a real task".
+- The Learn tab count now counts lessons done (studied and used), not just studied.
+
 ## 0.27.0 (24 Dec 2026)
 - New **Learn** tab: a study guide of 13 topics from basics to production. It links only to the ten learning sites Amirtha chose (OS Visualized, Algo Lab, CS Visual Lab, Well-Structured Queries, Well-Kept Secrets, learnsystem.design, ML Visualizer, Neural Visualizer, Interactive Transformer, LabEx AWS): 202 exact lesson links, each with a "Mark studied" tick, and Practise buttons that lead to Work, Interview, Skills, lessons and labs.
 - Five moving Seravyn lessons (10 lessons with quick checks) for topics the sites do not teach: Git and pull requests, Linux shell and logs, Docker and CI/CD, Spring Boot and Hibernate, the support ticket (ITSM).
