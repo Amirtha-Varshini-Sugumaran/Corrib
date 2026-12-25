@@ -9,11 +9,11 @@ You work through realistic weeks at fictional Dublin companies (a startup, a sca
 
 Seravyn is a training tool. The companies and people are fictional; it is not employment and it cannot guarantee a job offer.
 
-## What's inside (version 0.27.0)
+## What's inside (version 0.28.0)
 
 | Part | What it does |
 |---|---|
-| Learn | A study guide of 13 topics (computers, OS and Linux, DSA, SQL, networks and the web, security, system design, Git and DevOps, AWS, machine learning, deep learning and LLMs, IT support), each from basics to production level. It links only to ten chosen learning sites, tracks what you have studied, and points to the Seravyn work that proves it. Five moving Seravyn lessons cover the gaps: Git, Linux shell and logs, Docker and CI/CD, Spring Boot and Hibernate, the support ticket. |
+| Learn | Starts with **Start here: Git to production**, a step-by-step path for beginners. Every lesson leads to the real task where you use it and counts as done only after that task is finished; Work tasks show what to study first. A study guide of 13 topics (computers, OS and Linux, DSA, SQL, networks and the web, security, system design, Git and DevOps, AWS, machine learning, deep learning and LLMs, IT support), each from basics to production level. It links only to ten chosen learning sites, tracks what you have studied, and points to the Seravyn work that proves it. Five moving Seravyn lessons cover the gaps: Git, Linux shell and logs, Docker and CI/CD, Spring Boot and Hibernate, the support ticket. |
 | Labs | A Linux terminal lab (find why bank transfers failed in the logs) and a Git branch lab with a live commit graph. Browser only. |
 | Work | 32 weeks, 407 tasks, seven levels (Intern, Graduate, Engineer I, Engineer II, Senior, Staff, Principal) for all three roles. Each level opens when every claim of the level below is at 95%. Every task shows its prerequisites first. Software Engineer work is in Java and Spring Boot, AI/ML work in Python. Code tasks run in the browser (Python, SQL, JavaScript) or in an online Java compiler; LIVE tickets run in real repositories in GitHub Codespaces. |
 | Interview | Claim tests (95%), 123 skill tests (cloud, Linux, DevOps, Hibernate, CS foundations and more), and a GitHub tickets list with all 97 repository tickets, and interview loops for eight company types at two levels: current level (about 2 years) and Senior and above, with a hiring debrief. |
@@ -39,6 +39,7 @@ learn.js, learn.css   the Learn tab (study guide and Seravyn lessons)
 labs.js               the Labs tab (Linux terminal and Git labs)
 data/learn-guide.js   the ten learning sites and the 13 study topics
 data/learn-gaps.js    Seravyn's own lessons for gaps the sites do not cover
+data/learn-use.js     which task uses each lesson, and the Start here path
 data/sktests-4.js     Cloud (AWS) skill tests
 data/sktests-5.js     Linux, AI-assisted development and Lucidchart skill tests
 data/sktests-6.js     DevOps, Cloud (Senior+), Hibernate and CS foundations skill tests
